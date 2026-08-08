@@ -1,0 +1,300 @@
+/* ============================================
+   Sounds of Downtown 2026 — Stylesheet
+   Menggunakan aset gambar asli (bukan rekonstruksi CSS)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --purple-dark: #3a1950;
+    --purple: #3d1a6d;
+    --card-bg: #745e85;
+    --green: #2fae5a;
+    --green-dark: #1f8a44;
+    --white: #ffffff;
+    --border-w: 7.36%; /* proporsi lebar border samping terhadap lebar halaman */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--purple-dark);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+.page {
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.full-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Border dekoratif samping (dari side-border.png) mengisi celah antar gambar */
+.bordered-section {
+    position: relative;
+    background: var(--purple-dark);
+    padding: 0 var(--border-w);
+}
+.bordered-section::before,
+.bordered-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--border-w);
+    background-image: url('../img/side-border.png');
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+}
+.bordered-section::before { left: 0; }
+.bordered-section::after  { right: 0; }
+
+/* ---- Section heading ---- */
+.section-heading {
+    text-align: center;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 30px 0 18px;
+}
+
+/* ---- Form card ---- */
+.form-card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 26px 22px 30px;
+    margin-bottom: 26px;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.field input[type=text],
+.field input[type=email] {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--white);
+    color: var(--purple-dark);
+    outline: none;
+}
+.field input::placeholder { color: #999; font-weight: 400; }
+.field small.hint {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    opacity: .75;
+    margin-top: 6px;
+}
+
+/* ---- Day picker: pakai gambar asli day1.png / day2.png ---- */
+.day-picker {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin: 22px 0;
+}
+.day-picker input { display: none; }
+.day-option {
+    flex: 1;
+    max-width: 160px;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform .12s ease, box-shadow .12s ease;
+    filter: brightness(0.82);
+}
+.day-option img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.day-picker input:checked + .day-option {
+    filter: brightness(1);
+    box-shadow: 0 0 0 3px var(--white);
+    transform: translateY(-3px);
+}
+
+/* ---- Buttons ---- */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--green-dark);
+    transition: transform .1s ease;
+}
+.btn-submit:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-dark); }
+
+.btn-download {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--purple-dark);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 24px;
+}
+
+.btn-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    color: var(--white);
+    opacity: .8;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* ---- Alert / error messages ---- */
+.alert {
+    background: #ffe1e1;
+    color: #a11d1d;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+.alert ul { margin: 4px 0 0; padding-left: 18px; }
+
+.footer-logo-wrap {
+    text-align: center;
+    padding: 30px var(--border-w) 40px;
+}
+.footer-logo-wrap img { width: 55%; max-width: 240px; }
+
+/* ============================================
+   TICKET PAGE — memakai ticket-frame.png (tiket.png asli) apa adanya
+   ============================================ */
+.ticket-wrap {
+    max-width: 380px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+.ticket-stage {
+    position: relative;
+    width: 100%;
+}
+.ticket-stage > img.frame {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.t-field {
+    position: absolute;
+    left: 12%;
+    right: 14%;
+    background: var(--white);
+    color: var(--purple-dark);
+    border-radius: 7px;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: clamp(9px, 3.1vw, 13px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.t-logo   { position: absolute; left: 26%; right: 26%; top: 7%;  height: 11%; }
+.t-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.t-nik    { top: 21%;  height: 7.5%; }
+.t-nama   { top: 30.5%; height: 7.5%; }
+.t-email  { top: 40%;  height: 7.5%; font-weight: 600; }
+
+.t-day {
+    position: absolute;
+    left: 23%;
+    right: 23%;
+    top: 49%;
+    height: 7.5%;
+    background: var(--purple-dark);
+    border: 1.5px solid var(--white);
+    border-radius: 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+    padding: 0 4px;
+}
+.t-day .d1 { font-weight: 900; font-size: clamp(8px, 2.3vw, 11px); white-space: nowrap; }
+.t-day .d2 { font-size: clamp(6px, 1.4vw, 7.5px); letter-spacing: .3px; opacity: .9; white-space: nowrap; }
+
+.t-barcode {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 74%;
+    height: 12%;
+    background: var(--white);
+    border-radius: 6px;
+    padding: 4px;
+}
+.t-barcode svg { width: 100%; height: 100%; display: block; }
+
+.t-code {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 88%;
+    height: 4.5%;
+    background: var(--white);
+    color: var(--purple-dark);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: clamp(8px, 2.4vw, 11px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 420px) {
+    .section-heading { font-size: 19px; }
+}
